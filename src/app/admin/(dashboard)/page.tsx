@@ -27,24 +27,25 @@ export default async function AdminDashboardPage() {
       {/* Header Bar */}
       <div className="w-full bg-white border-b border-brand-line px-6 sm:px-10 py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-1">
-            Inventory Console
-          </div>
           <h1 className="text-3xl font-display font-bold text-brand-navy">
             Catalog Overview
           </h1>
+          <p className="text-sm text-brand-muted mt-1">
+            Manage stocked products, categories, photos, and live store contact
+            details.
+          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/admin/products/bulk"
-            className="rounded-lg border border-brand-navy text-brand-navy hover:bg-brand-surface font-display text-xs font-bold uppercase tracking-wider px-5 py-3 inline-flex items-center gap-2 transition-colors"
+            className="btn-press rounded-lg border border-brand-navy text-brand-navy hover:bg-brand-surface font-display text-xs font-bold px-5 py-3 inline-flex items-center gap-2"
           >
             <FileSpreadsheet size={15} />
             <span>Bulk Add Products</span>
           </Link>
           <Link
             href="/admin/products/new"
-            className="rounded-lg bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display text-xs font-bold uppercase tracking-wider px-5 py-3 inline-flex items-center gap-2 transition-colors"
+            className="btn-press rounded-lg bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display text-xs font-bold px-5 py-3 inline-flex items-center gap-2"
           >
             <Plus size={15} />
             <span>Add Single Product</span>
@@ -52,60 +53,60 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Metrics Cards & Quick Shortcuts */}
+      {/* Metrics Summary Strip & Quick Shortcuts */}
       <div className="w-full p-6 sm:p-10 space-y-10">
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-8 flex items-start justify-between shadow-xs">
+        <dl className="w-full grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-brand-line rounded-xl bg-white border border-brand-line shadow-xs">
+          <div className="p-6 sm:p-8 flex items-start justify-between">
             <div>
-              <div className="font-mono text-xs uppercase tracking-wider text-brand-muted">
+              <dt className="font-sans text-xs font-semibold text-brand-muted">
                 Listed Products
-              </div>
-              <div className="font-display text-4xl font-bold text-brand-navy mt-2">
+              </dt>
+              <dd className="font-display text-4xl font-bold tabular text-brand-navy mt-2">
                 {productsCount}
-              </div>
+              </dd>
             </div>
-            <div className="w-11 h-11 rounded-lg bg-brand-navy text-brand-sun flex items-center justify-center">
+            <div className="w-11 h-11 rounded-lg bg-brand-navy text-brand-sun flex items-center justify-center shrink-0">
               <Package size={22} />
             </div>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-8 flex items-start justify-between shadow-xs">
+          <div className="p-6 sm:p-8 flex items-start justify-between">
             <div>
-              <div className="font-mono text-xs uppercase tracking-wider text-brand-muted">
+              <dt className="font-sans text-xs font-semibold text-brand-muted">
                 Product Categories
-              </div>
-              <div className="font-display text-4xl font-bold text-brand-navy mt-2">
+              </dt>
+              <dd className="font-display text-4xl font-bold tabular text-brand-navy mt-2">
                 {categoriesCount}
-              </div>
+              </dd>
             </div>
-            <div className="w-11 h-11 rounded-lg bg-brand-sun text-brand-navy flex items-center justify-center">
+            <div className="w-11 h-11 rounded-lg bg-brand-sun text-brand-navy flex items-center justify-center shrink-0">
               <Layers size={22} />
             </div>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-8 flex items-start justify-between shadow-xs">
+          <div className="p-6 sm:p-8 flex items-start justify-between">
             <div>
-              <div className="font-mono text-xs uppercase tracking-wider text-brand-muted">
+              <dt className="font-sans text-xs font-semibold text-brand-muted">
                 Staff Accounts
-              </div>
-              <div className="font-display text-4xl font-bold text-brand-navy mt-2">
+              </dt>
+              <dd className="font-display text-4xl font-bold tabular text-brand-navy mt-2">
                 {usersCount}
-              </div>
+              </dd>
             </div>
-            <div className="w-11 h-11 rounded-lg bg-brand-surface-alt text-brand-navy border border-brand-line flex items-center justify-center">
+            <div className="w-11 h-11 rounded-lg bg-brand-surface-alt text-brand-navy border border-brand-line flex items-center justify-center shrink-0">
               <Users size={22} />
             </div>
           </div>
-        </div>
+        </dl>
 
         <div>
-          <h2 className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-5">
+          <h2 className="font-display text-base font-bold text-brand-navy mb-5">
             Common Tasks
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             <Link
               href="/admin/products/new"
-              className="rounded-xl bg-white border border-brand-line hover:border-brand-navy p-6 flex flex-col justify-between gap-4 transition-colors shadow-xs"
+              className="card-interactive rounded-xl bg-white border border-brand-line p-6 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div className="font-display font-bold text-lg text-brand-navy">
                 Add a New Product
@@ -118,7 +119,7 @@ export default async function AdminDashboardPage() {
 
             <Link
               href="/admin/products/bulk"
-              className="rounded-xl bg-white border border-brand-line hover:border-brand-navy p-6 flex flex-col justify-between gap-4 transition-colors shadow-xs"
+              className="card-interactive rounded-xl bg-white border border-brand-line p-6 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div className="font-display font-bold text-lg text-brand-navy">
                 Bulk CSV Import
@@ -131,7 +132,7 @@ export default async function AdminDashboardPage() {
 
             <Link
               href="/admin/categories/new"
-              className="rounded-xl bg-white border border-brand-line hover:border-brand-navy p-6 flex flex-col justify-between gap-4 transition-colors shadow-xs"
+              className="card-interactive rounded-xl bg-white border border-brand-line p-6 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div className="font-display font-bold text-lg text-brand-navy">
                 Create Category
@@ -144,7 +145,7 @@ export default async function AdminDashboardPage() {
 
             <Link
               href="/admin/settings"
-              className="rounded-xl bg-white border border-brand-line hover:border-brand-navy p-6 flex flex-col justify-between gap-4 transition-colors shadow-xs"
+              className="card-interactive rounded-xl bg-white border border-brand-line p-6 flex flex-col justify-between gap-4 shadow-xs"
             >
               <div className="font-display font-bold text-lg text-brand-navy flex items-center gap-2">
                 <Settings size={18} className="text-brand-sun-dark" />

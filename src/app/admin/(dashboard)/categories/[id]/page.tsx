@@ -23,7 +23,7 @@ export default async function EditCategoryPage({ params }: Props) {
       <div className="w-full bg-white border-b border-brand-line px-6 sm:px-10 py-8">
         <Link
           href="/admin/categories"
-          className="font-mono text-xs uppercase tracking-wider text-brand-sun-dark hover:underline inline-block mb-2"
+          className="font-sans text-xs font-semibold text-brand-sun-dark hover:underline inline-block mb-2"
         >
           &larr; Back to Categories
         </Link>

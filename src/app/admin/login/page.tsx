@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 bg-white">
+    <div className="min-h-dvh w-full grid grid-cols-1 lg:grid-cols-12 bg-white">
       {/* Left 6 Columns: Brand Panel */}
       <div className="lg:col-span-6 bg-brand-navy bg-honeycomb-navy text-white px-6 sm:px-12 lg:px-16 py-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-brand-line-dark">
         <Link href="/" className="inline-flex items-center gap-3.5">
@@ -24,18 +24,15 @@ export default function LoginPage() {
           </div>
           <div>
             <div className="font-display font-bold text-xl leading-none">
-              ALFA INDUSTRIAL
+              Alfa Industrial
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-sun mt-1">
+            <div className="font-sans text-xs font-medium text-brand-sun mt-1">
               Inventory Console
             </div>
           </div>
         </Link>
 
         <div className="my-12">
-          <div className="font-mono text-xs uppercase tracking-widest text-brand-sun mb-3">
-            Authorized Staff Access
-          </div>
           <h1 className="text-3xl sm:text-5xl font-display font-bold leading-tight mb-4">
             Catalog &amp; Site Management
           </h1>
@@ -45,7 +42,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="font-mono text-xs text-blue-200/70">
+        <div className="text-xs text-blue-200/75">
           <Link href="/" className="hover:text-brand-sun transition-colors">
             &larr; Return to Public Website
           </Link>
@@ -55,12 +52,12 @@ export default function LoginPage() {
       {/* Right 6 Columns: Sign In Form */}
       <div className="lg:col-span-6 px-6 sm:px-12 lg:px-20 py-14 flex flex-col justify-center bg-brand-surface bg-honeycomb-light">
         <div className="w-full max-w-md mx-auto rounded-2xl bg-white border border-brand-line p-8 sm:p-10 shadow-sm">
-          <div className="font-mono text-xs uppercase tracking-wider text-brand-steel mb-1">
-            Staff Portal
-          </div>
-          <h2 className="text-2xl font-display font-bold text-brand-navy mb-6">
-            Sign In to Continue
+          <h2 className="text-2xl font-display font-bold text-brand-navy mb-2">
+            Staff Portal Sign In
           </h2>
+          <p className="text-sm text-brand-muted mb-6">
+            Enter your staff email and password to open the catalog console.
+          </p>
           <LoginForm />
         </div>
       </div>

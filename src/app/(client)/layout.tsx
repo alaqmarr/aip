@@ -11,9 +11,14 @@ export default async function ClientLayout({
   const settings = await getSiteSettings();
 
   return (
-    <div className="min-h-screen flex flex-col w-full">
+    <div className="min-h-dvh flex flex-col w-full">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <main className="flex-grow w-full">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-grow w-full focus:outline-none">
+        {children}
+      </main>
       <Footer />
       <WhatsAppFloat phoneNumber={settings.whatsapp} />
     </div>

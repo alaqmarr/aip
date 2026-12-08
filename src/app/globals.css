@@ -3,6 +3,12 @@
 :root {
   --background: #f4f7fc;
   --foreground: #071936;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 130ms;
+  --duration-ui: 200ms;
+  --duration-reveal: 420ms;
 }
 
 @theme inline {
@@ -33,6 +39,9 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-color: #9fb3cf #f4f7fc;
+  scrollbar-width: thin;
 }
 
 body {
@@ -40,6 +49,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -52,11 +62,173 @@ h5,
 h6 {
   font-family: var(--font-display);
   letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+
+input,
+textarea,
+select {
+  caret-color: #b45309;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-sun);
+  outline-offset: 2px;
 }
 
 ::selection {
   background-color: #f59e0b;
   color: #071936;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f7fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9fb3cf;
+  border-radius: 9999px;
+  border: 2px solid #f4f7fc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #2c4e80;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #f59e0b;
+  color: #071936;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(7, 25, 54, 0.25);
+}
+
+.skip-link:focus-visible {
+  top: 0.75rem;
+  outline: 2px solid #071936;
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-interactive {
+  transition:
+    transform var(--duration-ui) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out);
+}
+
+.media-zoom {
+  transition: transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(7, 25, 54, 0.1);
+    border-color: rgba(7, 25, 54, 0.25);
+  }
+
+  .group:hover .media-zoom {
+    transform: scale(1.03);
+  }
+}
+
+.btn-press {
+  transition:
+    background-color var(--duration-press) ease,
+    color var(--duration-press) ease,
+    border-color var(--duration-press) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-rise var(--duration-reveal) var(--ease-out) both;
+}
+
+.hero-enter-1 {
+  animation-delay: 50ms;
+}
+
+.hero-enter-2 {
+  animation-delay: 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-1,
+  .hero-enter-2 {
+    animation-name: hero-fade;
+    animation-duration: 180ms;
+    animation-delay: 0ms;
+  }
+
+  .card-interactive:hover,
+  .group:hover .media-zoom,
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
+
+  .animate-spin {
+    animation-duration: 1.8s;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .backdrop-blur-md,
+  .backdrop-blur-xs {
+    backdrop-filter: none !important;
+    background-color: #ffffff !important;
+  }
 }
 
 /* Seamless geometric honeycomb pattern for deep navy backgrounds */

@@ -38,19 +38,40 @@ export default async function CategoriesPage() {
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `Industrial Product Categories | ${SITE_NAME}`,
-    url: absoluteUrl("/categories"),
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: categories.length,
-      itemListElement: categories.map((cat, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        url: absoluteUrl(`/categories/${cat.slug}`),
-        name: cat.name,
-      })),
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `Industrial Product Categories | ${SITE_NAME}`,
+        url: absoluteUrl("/categories"),
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: categories.length,
+          itemListElement: categories.map((cat, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: absoluteUrl(`/categories/${cat.slug}`),
+            name: cat.name,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Categories",
+            item: absoluteUrl("/categories"),
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -69,13 +90,13 @@ export default async function CategoriesPage() {
         description="Every product we stock is organized into clear categories below so maintenance teams and buyers can jump straight to the right section."
         metaRight={
           <div className="rounded-xl border border-brand-line-dark bg-brand-navy-mid px-6 py-5 text-left">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-brand-sun">
+            <div className="text-xs font-medium text-brand-sun">
               Directory Summary
             </div>
-            <div className="font-display text-2xl font-bold text-white mt-1">
+            <div className="font-display text-2xl font-bold tabular text-white mt-1">
               {categories.length} Categories
             </div>
-            <div className="font-mono text-xs text-blue-200/75 mt-1">
+            <div className="text-xs tabular text-blue-200/80 mt-1">
               {totalProducts} total products listed
             </div>
           </div>
@@ -85,10 +106,10 @@ export default async function CategoriesPage() {
       {categories.length > 0 ? (
         <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
           <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6 lg:gap-8">
-            {categories.map((cat, idx) => (
+            {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="group flex flex-col justify-between rounded-xl overflow-hidden bg-white border border-brand-line shadow-xs hover:shadow-md hover:border-brand-navy/30 transition-all duration-300"
+                className="card-interactive group min-w-0 flex flex-col justify-between rounded-xl overflow-hidden bg-white border border-brand-line shadow-xs"
               >
                 <div>
                   {/* Full-Bleed Preview Frame */}
@@ -102,33 +123,30 @@ export default async function CategoriesPage() {
                         alt={cat.name}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="media-zoom w-full h-full object-cover object-center"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-brand-steel/45 gap-2 p-6">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-brand-steel/55 gap-2 p-6">
                         <FolderOpen size={42} strokeWidth={1.3} />
-                        <span className="font-mono text-xs uppercase tracking-wider">
+                        <span className="font-sans text-xs font-medium text-brand-steel">
                           {cat.name}
                         </span>
                       </div>
                     )}
-                    <div className="absolute top-3.5 left-3.5 bg-brand-navy/90 text-white font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md backdrop-blur-xs">
-                      Category {String(idx + 1).padStart(2, "0")}
-                    </div>
                   </Link>
 
                   {/* Category Text + Sample Product Links */}
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-2 font-mono text-xs text-brand-steel">
+                  <div className="p-6 min-w-0">
+                    <div className="flex items-center justify-between gap-2 mb-2 text-xs text-brand-steel">
                       <span>Stocked Range</span>
-                      <span className="font-semibold text-brand-navy">
+                      <span className="font-mono tabular font-semibold text-brand-navy">
                         {cat.productCount}{" "}
                         {cat.productCount === 1 ? "product" : "products"}
                       </span>
                     </div>
 
                     <Link href={`/categories/${cat.slug}`}>
-                      <h2 className="text-2xl font-display font-bold text-brand-navy group-hover:text-brand-navy-light mb-2.5">
+                      <h2 className="text-2xl font-display font-bold text-brand-navy group-hover:text-brand-navy-light mb-2.5 [overflow-wrap:anywhere]">
                         {cat.name}
                       </h2>
                     </Link>
@@ -139,7 +157,7 @@ export default async function CategoriesPage() {
 
                     {cat.sampleProducts.length > 0 && (
                       <div className="pt-4 border-t border-brand-line/75">
-                        <div className="font-mono text-[11px] uppercase tracking-wider text-brand-steel mb-2.5">
+                        <div className="text-xs font-semibold text-brand-steel mb-2.5">
                           Sample Products Inside:
                         </div>
                         <ul className="space-y-2">
@@ -147,7 +165,7 @@ export default async function CategoriesPage() {
                             <li key={sample.id}>
                               <Link
                                 href={`/products/${sample.slug}`}
-                                className="text-xs text-brand-navy hover:text-brand-sun-dark inline-flex items-center gap-1.5 font-medium"
+                                className="text-xs text-brand-navy hover:text-brand-sun-dark inline-flex items-center gap-1.5 font-medium max-w-full"
                               >
                                 <ArrowRight
                                   size={12}
@@ -165,7 +183,7 @@ export default async function CategoriesPage() {
 
                 <Link
                   href={`/categories/${cat.slug}`}
-                  className="px-6 py-4 border-t border-brand-line bg-brand-surface/50 flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-brand-navy group-hover:bg-brand-navy group-hover:text-white transition-colors"
+                  className="px-6 py-4 border-t border-brand-line bg-brand-surface/50 flex items-center justify-between text-xs font-display font-bold text-brand-navy group-hover:bg-brand-navy group-hover:text-white transition-colors"
                 >
                   <span>Open {cat.name}</span>
                   <ArrowUpRight size={15} />
@@ -188,7 +206,7 @@ export default async function CategoriesPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-xs uppercase tracking-wider px-6 py-4 rounded-lg transition-colors"
+              className="btn-press inline-flex items-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-sm px-6 py-4 rounded-lg"
             >
               <WhatsAppIcon size={17} />
               <span>Message Sales Desk</span>

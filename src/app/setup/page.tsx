@@ -18,10 +18,10 @@ export default async function SetupPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-brand-navy bg-honeycomb-navy flex items-center justify-center p-6">
+    <div className="min-h-dvh w-full bg-brand-navy bg-honeycomb-navy flex items-center justify-center p-6">
       <div className="w-full max-w-md rounded-2xl bg-white border border-brand-line p-8 sm:p-10 shadow-sm">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-11 w-11 border border-brand-line p-1 flex items-center justify-center">
+          <div className="h-11 w-11 rounded-lg border border-brand-line p-1 flex items-center justify-center">
             <img
               src="/logo.jpeg"
               alt="Alfa Industrial Products"
@@ -30,9 +30,9 @@ export default async function SetupPage() {
           </div>
           <div>
             <div className="font-display font-bold text-lg text-brand-navy leading-none">
-              ALFA INDUSTRIAL
+              Alfa Industrial
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-brand-steel mt-1">
+            <div className="font-sans text-xs font-medium text-brand-steel mt-1">
               First-Time Setup
             </div>
           </div>
@@ -50,7 +50,7 @@ export default async function SetupPage() {
           <div>
             <label
               htmlFor="name"
-              className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5"
+              className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
             >
               Full Name
             </label>
@@ -59,14 +59,14 @@ export default async function SetupPage() {
               name="name"
               type="text"
               required
-              className="block w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+              className="block w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
             />
           </div>
 
           <div>
             <label
               htmlFor="email"
-              className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5"
+              className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
             >
               Email Address
             </label>
@@ -76,14 +76,14 @@ export default async function SetupPage() {
               type="email"
               autoComplete="email"
               required
-              className="block w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+              className="block w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5"
+              className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
             >
               Password
             </label>
@@ -93,14 +93,14 @@ export default async function SetupPage() {
               type="password"
               autoComplete="new-password"
               required
-              className="block w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+              className="block w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
             />
           </div>
 
           <SubmitButton
             pendingLabel="Creating account..."
             loaderTone="light"
-            className="w-full h-12 bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider"
+            className="btn-press w-full h-12 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm"
           >
             Create Administrator
           </SubmitButton>

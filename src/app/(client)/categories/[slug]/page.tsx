@@ -127,16 +127,16 @@ export default async function CategoryDetailPage({
         }
         metaRight={
           <div className="rounded-xl border border-brand-line-dark bg-brand-navy-mid px-6 py-5 text-left">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-brand-sun">
+            <div className="text-xs font-medium text-brand-sun">
               In This Category
             </div>
-            <div className="font-display text-2xl font-bold text-white mt-1">
+            <div className="font-display text-2xl font-bold tabular text-white mt-1">
               {category.products.length}{" "}
               {category.products.length === 1 ? "Product" : "Products"}
             </div>
             <Link
               href={`/products?category=${encodeURIComponent(category.slug)}`}
-              className="font-mono text-xs text-brand-sun hover:underline mt-1.5 inline-flex items-center gap-1"
+              className="text-xs text-brand-sun hover:underline mt-1.5 inline-flex items-center gap-1"
             >
               <span>Filter &amp; search within category</span>
               <ArrowRight size={12} />
@@ -147,8 +147,8 @@ export default async function CategoryDetailPage({
 
       {/* Horizontal Category Switcher Bar */}
       <div className="w-full bg-white border-b border-brand-line px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-4 flex items-center gap-2.5 overflow-x-auto">
-        <span className="font-mono text-xs text-brand-muted uppercase tracking-wider mr-2 shrink-0">
-          Switch Category:
+        <span className="text-xs font-medium text-brand-muted mr-2 shrink-0">
+          Switch category:
         </span>
         {allCategories.map((c) => {
           const isCurrent = c.slug === category.slug;
@@ -156,7 +156,8 @@ export default async function CategoryDetailPage({
             <Link
               key={c.id}
               href={`/categories/${c.slug}`}
-              className={`px-4 py-2 rounded-lg text-xs font-display font-semibold shrink-0 border transition-colors ${
+              aria-current={isCurrent ? "page" : undefined}
+              className={`px-4 py-2 rounded-lg text-xs font-display font-semibold tabular shrink-0 border transition-colors ${
                 isCurrent
                   ? "bg-brand-navy text-white border-brand-navy"
                   : "bg-brand-surface text-brand-navy border-brand-line hover:border-brand-navy"
@@ -195,14 +196,14 @@ export default async function CategoryDetailPage({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-whatsapp hover:bg-whatsapp-dark text-white font-display text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors"
+                className="btn-press bg-whatsapp hover:bg-whatsapp-dark text-white font-display text-xs font-bold px-6 py-3.5 rounded-lg inline-flex items-center gap-2"
               >
                 <WhatsAppIcon size={16} />
                 <span>Ask for {category.name} Stock</span>
               </a>
               <Link
                 href="/categories"
-                className="bg-brand-navy hover:bg-brand-navy-light text-white font-display text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors"
+                className="btn-press bg-brand-navy hover:bg-brand-navy-light text-white font-display text-xs font-bold px-6 py-3.5 rounded-lg"
               >
                 Back to All Categories
               </Link>

@@ -62,7 +62,7 @@ export default function BulkProductForm() {
     return (
       <div className="space-y-6">
         <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-8 shadow-xs">
-          <div className="font-mono text-xs uppercase tracking-widest text-brand-sun-dark mb-1">
+          <div className="font-sans text-xs font-semibold text-brand-sun-dark mb-1">
             Step 2 of 2
           </div>
           <h2 className="text-2xl font-display font-bold text-brand-navy mb-2">
@@ -79,11 +79,11 @@ export default function BulkProductForm() {
                 key={p.id}
                 className="p-5 sm:p-6 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between bg-white"
               >
-                <div className="space-y-2">
-                  <h3 className="font-display font-bold text-lg text-brand-navy">
+                <div className="space-y-2 min-w-0">
+                  <h3 className="font-display font-bold text-lg text-brand-navy [overflow-wrap:anywhere]">
                     {p.name}
                   </h3>
-                  <p className="font-mono text-xs text-brand-muted">
+                  <p className="font-mono tabular text-xs text-brand-muted">
                     ID: {p.id}
                   </p>
                   {p.uploadedImages && p.uploadedImages.length > 0 && (
@@ -113,7 +113,7 @@ export default function BulkProductForm() {
         <div className="flex justify-end">
           <Link
             href="/admin/products"
-            className="rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider px-8 py-4 transition-colors"
+            className="btn-press rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm px-8 py-4"
           >
             Finish &amp; View Products
           </Link>
@@ -125,7 +125,7 @@ export default function BulkProductForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-8 shadow-xs">
-        <div className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-1">
+        <div className="font-sans text-xs font-semibold text-brand-steel mb-1">
           Step 1 of 2
         </div>
         <h2 className="text-xl font-display font-bold text-brand-navy mb-2">
@@ -143,7 +143,8 @@ export default function BulkProductForm() {
           value={csvData}
           onChange={(e) => setCsvData(e.target.value)}
           rows={10}
-          className="w-full p-4 rounded-lg border border-brand-line bg-brand-surface text-brand-navy font-mono text-sm focus:outline-none focus:border-brand-navy focus:bg-white"
+          aria-label="CSV product lines"
+          className="w-full p-4 rounded-lg border border-brand-line bg-brand-surface text-brand-navy font-mono text-base sm:text-sm focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           placeholder={
             "Brass Ball Valve 2 Inch, Valves, Heavy-duty water and air shutoff valve\nStainless Hex Nipple, Pipe Fittings, 316 stainless threaded pipe connector"
           }
@@ -154,14 +155,14 @@ export default function BulkProductForm() {
       <div className="flex items-center justify-end gap-3">
         <Link
           href="/admin/products"
-          className="px-6 py-3.5 rounded-lg border border-brand-line bg-white hover:bg-brand-surface font-display font-bold text-xs uppercase tracking-wider text-brand-navy transition-colors"
+          className="btn-press px-6 py-3.5 rounded-lg border border-brand-line bg-white hover:bg-brand-surface font-display font-bold text-xs text-brand-navy"
         >
           Cancel
         </Link>
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white px-8 py-3.5 font-display font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors disabled:opacity-65"
+          className="btn-press rounded-lg bg-brand-navy hover:bg-brand-navy-light text-white px-8 py-3.5 font-display font-bold text-xs inline-flex items-center gap-2 disabled:opacity-65"
         >
           {loading ? (
             <InlineLoader label="Importing products..." tone="light" size="sm" />

@@ -31,20 +31,26 @@ export default function WhatsAppFloat({
 
   const whatsappUrl = buildWhatsAppLink(phoneNumber, message);
 
-  if (!isVisible) return null;
-
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div
+      aria-hidden={!isVisible}
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 transition-[opacity,transform] duration-200 ease-[var(--ease-out)] ${
+        isVisible
+          ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+          : "opacity-0 translate-y-3 scale-95 pointer-events-none"
+      }`}
+    >
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        tabIndex={isVisible ? 0 : -1}
         aria-label={
           productName
             ? `WhatsApp inquiry for ${productName}`
             : "Chat with sales on WhatsApp"
         }
-        className="inline-flex items-center gap-3 rounded-full bg-whatsapp hover:bg-whatsapp-dark text-white pl-4 pr-5 py-3.5 shadow-[0_10px_28px_rgba(31,168,85,0.35)] hover:-translate-y-0.5 transition-all duration-200"
+        className="btn-press inline-flex items-center gap-3 rounded-full bg-whatsapp hover:bg-whatsapp-dark text-white pl-4 pr-5 py-3.5 shadow-[0_10px_28px_rgba(31,168,85,0.35)]"
       >
         <WhatsAppIcon size={22} />
         <span className="font-display text-sm font-semibold tracking-tight max-w-[190px] truncate">

@@ -18,7 +18,7 @@ export default async function NewProductPage() {
       <div className="w-full bg-white border-b border-brand-line px-6 sm:px-10 py-8">
         <Link
           href="/admin/products"
-          className="font-mono text-xs uppercase tracking-wider text-brand-sun-dark hover:underline inline-block mb-2"
+          className="font-sans text-xs font-semibold text-brand-sun-dark hover:underline inline-block mb-2"
         >
           &larr; Back to Products
         </Link>

@@ -29,35 +29,43 @@ export default function CategoryForm({ category }: CategoryFormProps) {
       <input type="hidden" name="image" value={image} />
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+        <label
+          htmlFor="cat-name"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
+        >
           Category Name *
         </label>
         <input
+          id="cat-name"
           name="name"
           defaultValue={category?.name}
           required
           placeholder="e.g. Ball Valves, Pneumatic Fittings..."
-          className="w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+          className="w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
         />
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+        <label
+          htmlFor="cat-desc"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
+        >
           Plain Description
         </label>
         <textarea
+          id="cat-desc"
           name="description"
           defaultValue={category?.description || ""}
           rows={3}
           placeholder="Briefly describe what types of products belong in this category..."
-          className="w-full p-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white resize-y"
+          className="w-full p-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white resize-y transition-colors"
         />
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+        <div className="block font-sans text-sm font-medium text-brand-navy mb-1.5">
           Category Cover Image
-        </label>
+        </div>
         <FileUpload
           onUploadSuccess={(url) => setImage(url)}
           currentImage={image}
@@ -68,7 +76,7 @@ export default function CategoryForm({ category }: CategoryFormProps) {
         <SubmitButton
           pendingLabel={category ? "Updating category..." : "Creating category..."}
           loaderTone="light"
-          className="bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider px-7 py-3.5"
+          className="btn-press rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm px-7 py-3.5"
         >
           {category ? "Update Category" : "Create Category"}
         </SubmitButton>

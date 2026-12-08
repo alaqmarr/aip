@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full bg-brand-navy bg-honeycomb-navy text-white flex flex-col justify-between">
+    <div className="min-h-dvh w-full bg-brand-navy bg-honeycomb-navy text-white flex flex-col justify-between">
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-6 border-b border-brand-line-dark flex items-center justify-between">
         <Link
           href="/"
@@ -18,15 +18,12 @@ export default function NotFound() {
         >
           ALFA INDUSTRIAL PRODUCTS
         </Link>
-        <span className="font-mono text-xs text-brand-sun uppercase tracking-wider">
+        <span className="font-mono tabular text-xs text-brand-sun">
           HTTP 404
         </span>
       </div>
 
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-20">
-        <div className="font-mono text-xs uppercase tracking-widest text-brand-sun mb-3">
-          Missing Route or Product URL
-        </div>
         <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight mb-5">
           We could not find that page.
         </h1>
@@ -38,21 +35,21 @@ export default function NotFound() {
         <div className="flex flex-wrap gap-4">
           <Link
             href="/products"
-            className="bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display font-bold text-sm uppercase tracking-wider px-7 py-4 rounded-xl inline-flex items-center gap-2 transition-colors"
+            className="btn-press bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display font-bold text-sm px-7 py-4 rounded-xl inline-flex items-center gap-2"
           >
             <span>Browse All Products</span>
             <ArrowRight size={16} />
           </Link>
           <Link
             href="/"
-            className="border border-brand-line-dark bg-brand-navy-mid hover:bg-brand-navy-light text-white font-display font-semibold text-sm uppercase tracking-wider px-7 py-4 rounded-xl transition-colors"
+            className="btn-press border border-brand-line-dark bg-brand-navy-mid hover:bg-brand-navy-light text-white font-display font-semibold text-sm px-7 py-4 rounded-xl"
           >
             Return Home
           </Link>
         </div>
       </div>
 
-      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-5 border-t border-brand-line-dark font-mono text-xs text-blue-200/65">
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-5 border-t border-brand-line-dark text-xs text-blue-200/70">
         Alfa Industrial Products, Ranigunj, Secunderabad, Telangana 500003
       </div>
     </div>

@@ -48,27 +48,35 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2">
+          <label
+            htmlFor="prod-name"
+            className="block font-sans text-sm font-medium text-brand-navy mb-2"
+          >
             Product Name *
           </label>
           <input
+            id="prod-name"
             name="name"
             defaultValue={product?.name}
             required
             placeholder="e.g. 2-Way Brass Solenoid Valve"
-            className="w-full h-11 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+            className="w-full h-11 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           />
         </div>
 
         <div>
-          <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2">
+          <label
+            htmlFor="prod-category"
+            className="block font-sans text-sm font-medium text-brand-navy mb-2"
+          >
             Category *
           </label>
           <select
+            id="prod-category"
             name="categoryId"
             defaultValue={product?.categoryId}
             required
-            className="w-full h-11 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+            className="w-full h-11 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           >
             <option value="">Select a category</option>
             {categories.map((c) => (
@@ -81,25 +89,33 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2">
+        <label
+          htmlFor="prod-desc"
+          className="block font-sans text-sm font-medium text-brand-navy mb-2"
+        >
           Product Description *
         </label>
         <textarea
+          id="prod-desc"
           name="description"
           defaultValue={product?.description}
           required
           rows={5}
           placeholder="Explain what this product is used for, materials, pressure rating, or sizes available..."
-          className="w-full p-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white resize-y"
+          className="w-full p-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white resize-y transition-colors"
         />
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2">
+        <label
+          htmlFor="prod-feature-input"
+          className="block font-sans text-sm font-medium text-brand-navy mb-2"
+        >
           Specifications &amp; Highlights
         </label>
         <div className="flex gap-2.5 mb-3">
           <input
+            id="prod-feature-input"
             value={featureInput}
             onChange={(e) => setFeatureInput(e.target.value)}
             onKeyDown={(e) => {
@@ -108,13 +124,13 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
                 addFeature();
               }
             }}
-            className="flex-1 h-11 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+            className="flex-1 h-11 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
             placeholder="e.g. Working Pressure: Up to 16 Bar"
           />
           <button
             type="button"
             onClick={addFeature}
-            className="rounded-lg bg-brand-surface-alt hover:bg-brand-line border border-brand-line px-5 h-11 font-display font-bold text-xs uppercase tracking-wider text-brand-navy transition-colors"
+            className="btn-press rounded-lg bg-brand-surface-alt hover:bg-brand-line border border-brand-line px-5 h-11 font-display font-bold text-xs text-brand-navy shrink-0"
           >
             Add Line
           </button>
@@ -124,15 +140,16 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
             {features.map((f, i) => (
               <li
                 key={i}
-                className="flex justify-between items-center px-4 py-2.5 text-sm text-brand-navy"
+                className="flex justify-between items-center gap-3 px-4 py-2.5 text-sm text-brand-navy"
               >
-                <span>{f}</span>
+                <span className="[overflow-wrap:anywhere]">{f}</span>
                 <button
                   type="button"
+                  aria-label={`Remove specification ${f}`}
                   onClick={() =>
                     setFeatures(features.filter((_, idx) => idx !== i))
                   }
-                  className="text-brand-muted hover:text-red-600 p-1"
+                  className="text-brand-muted hover:text-red-600 p-1.5 rounded"
                 >
                   <X size={15} />
                 </button>
@@ -143,9 +160,9 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2">
+        <div className="block font-sans text-sm font-medium text-brand-navy mb-2">
           Product Photos
-        </label>
+        </div>
         {images.length > 0 && (
           <div className="mb-4 flex flex-wrap gap-3">
             {images.map((img, i) => (
@@ -155,15 +172,16 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
               >
                 <img
                   src={img}
-                  alt="Product preview"
+                  alt={`Product photo ${i + 1}`}
                   className="w-full h-full object-cover"
                 />
                 <button
                   type="button"
+                  aria-label={`Remove photo ${i + 1}`}
                   onClick={() =>
                     setImages(images.filter((_, idx) => idx !== i))
                   }
-                  className="absolute top-1 right-1 rounded bg-brand-navy text-white p-1 hover:bg-red-600 transition-colors"
+                  className="absolute top-1 right-1 rounded bg-brand-navy text-white p-1.5 hover:bg-red-600 transition-colors"
                 >
                   <X size={12} />
                 </button>
@@ -178,7 +196,7 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
         <SubmitButton
           pendingLabel={product ? "Updating product..." : "Saving product..."}
           loaderTone="light"
-          className="rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider px-8 py-4"
+          className="btn-press rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm px-8 py-4"
         >
           {product ? "Update Product" : "Save Product"}
         </SubmitButton>

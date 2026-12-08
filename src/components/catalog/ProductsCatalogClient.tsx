@@ -155,13 +155,13 @@ export default function ProductsCatalogClient({
         }
         metaRight={
           <div className="rounded-xl border border-brand-line-dark bg-brand-navy-mid px-6 py-5 text-left">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-brand-sun">
+            <div className="text-xs font-medium text-brand-sun">
               Catalog Status
             </div>
-            <div className="font-display text-2xl font-bold text-white mt-1">
+            <div className="font-display text-2xl font-bold tabular text-white mt-1">
               {allProducts.length} Products Listed
             </div>
-            <div className="font-mono text-xs text-blue-200/75 mt-1">
+            <div className="text-xs tabular text-blue-200/80 mt-1">
               Across {categories.length} product categories
             </div>
           </div>
@@ -192,11 +192,11 @@ export default function ProductsCatalogClient({
                 }}
                 placeholder="Filter by product name, feature, or keyword..."
                 aria-label="Filter catalog products"
-                className="w-full h-11 px-3.5 bg-transparent text-sm text-brand-navy placeholder:text-brand-muted focus:outline-none"
+                className="w-full h-11 px-3.5 bg-transparent text-base sm:text-sm text-brand-navy placeholder:text-brand-muted focus:outline-none"
               />
               <button
                 type="submit"
-                className="h-11 px-5 bg-brand-navy hover:bg-brand-navy-light text-white font-display text-xs font-semibold uppercase tracking-wider shrink-0 transition-colors"
+                className="btn-press h-11 px-5 bg-brand-navy hover:bg-brand-navy-light text-white font-display text-xs font-semibold shrink-0"
               >
                 Filter
               </button>
@@ -213,7 +213,7 @@ export default function ProductsCatalogClient({
                   sort,
                 })
               }
-              className="lg:hidden h-11 px-3.5 rounded-lg border border-brand-line bg-white text-sm text-brand-navy font-medium focus:outline-none focus:border-brand-navy"
+              className="lg:hidden h-11 px-3.5 rounded-lg border border-brand-line bg-white text-base sm:text-sm text-brand-navy font-medium focus:outline-none focus:border-brand-navy"
             >
               <option value="">All Categories ({allProducts.length})</option>
               {categories.map((c) => (
@@ -225,7 +225,7 @@ export default function ProductsCatalogClient({
           </div>
 
           <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4">
-            <span className="font-mono text-xs text-brand-muted">
+            <span className="text-xs text-brand-muted tabular">
               Showing{" "}
               <strong className="text-brand-navy">{filtered.length}</strong> of{" "}
               {allProducts.length} products
@@ -235,7 +235,7 @@ export default function ProductsCatalogClient({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 text-xs font-mono text-brand-sun-dark hover:text-brand-navy px-2.5 py-1.5 rounded-md bg-brand-surface border border-brand-line transition-colors"
+                className="btn-press inline-flex items-center gap-1 text-xs font-medium text-brand-sun-dark hover:text-brand-navy px-3 py-1.5 rounded-md bg-brand-surface border border-brand-line"
               >
                 <X size={13} />
                 <span>Reset</span>
@@ -245,7 +245,7 @@ export default function ProductsCatalogClient({
             <div className="flex items-center gap-2.5">
               <label
                 htmlFor="catalog-sort"
-                className="font-mono text-xs text-brand-muted"
+                className="text-xs font-medium text-brand-muted"
               >
                 Sort:
               </label>
@@ -259,7 +259,7 @@ export default function ProductsCatalogClient({
                     sort: e.target.value,
                   })
                 }
-                className="h-11 px-3.5 rounded-lg border border-brand-line bg-white text-xs font-mono text-brand-navy focus:outline-none focus:border-brand-navy"
+                className="h-11 px-3.5 rounded-lg border border-brand-line bg-white text-base sm:text-xs font-medium text-brand-navy focus:outline-none focus:border-brand-navy"
               >
                 <option value="newest">Newest First</option>
                 <option value="name-asc">Name (A to Z)</option>
@@ -277,13 +277,14 @@ export default function ProductsCatalogClient({
           <aside className="hidden lg:block lg:col-span-3">
             <div className="sticky top-28 space-y-6">
               <div className="rounded-xl bg-white border border-brand-line p-6 shadow-xs">
-                <h2 className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-4">
+                <h2 className="font-display text-sm font-bold text-brand-navy mb-4">
                   Product Categories
                 </h2>
                 <ul className="space-y-1.5 text-sm">
                   <li>
                     <button
                       type="button"
+                      aria-pressed={!selectedCategory}
                       onClick={() =>
                         applyFilterState({
                           q: appliedQuery,
@@ -298,7 +299,7 @@ export default function ProductsCatalogClient({
                       }`}
                     >
                       <span>All Categories</span>
-                      <span className="font-mono text-xs opacity-80">
+                      <span className="font-mono tabular text-xs opacity-80">
                         {allProducts.length}
                       </span>
                     </button>
@@ -309,6 +310,7 @@ export default function ProductsCatalogClient({
                       <li key={cat.id}>
                         <button
                           type="button"
+                          aria-pressed={active}
                           onClick={() =>
                             applyFilterState({
                               q: appliedQuery,
@@ -323,7 +325,7 @@ export default function ProductsCatalogClient({
                           }`}
                         >
                           <span className="truncate">{cat.name}</span>
-                          <span className="font-mono text-xs opacity-75 shrink-0">
+                          <span className="font-mono tabular text-xs opacity-75 shrink-0">
                             {cat.productCount}
                           </span>
                         </button>
@@ -335,7 +337,7 @@ export default function ProductsCatalogClient({
 
               {/* Custom Size / Unlisted Product Box */}
               <div className="rounded-xl bg-brand-navy bg-honeycomb-navy text-white p-6 border border-brand-line-dark">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-brand-sun mb-2">
+                <div className="font-display text-sm font-bold text-brand-sun mb-2">
                   Unlisted Size?
                 </div>
                 <p className="text-sm text-blue-100/85 leading-relaxed mb-5">
@@ -346,7 +348,7 @@ export default function ProductsCatalogClient({
                   href={whatsappCustomUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-lg transition-colors"
+                  className="btn-press w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-xs py-3 px-4 rounded-lg"
                 >
                   <WhatsAppIcon size={16} />
                   <span>Ask on WhatsApp</span>
@@ -356,7 +358,7 @@ export default function ProductsCatalogClient({
           </aside>
 
           {/* Main Full-Width Product Grid */}
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-9 min-w-0">
             {filtered.length > 0 ? (
               <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
                 {filtered.map((product) => (
@@ -370,7 +372,7 @@ export default function ProductsCatalogClient({
             ) : (
               <div className="w-full rounded-xl bg-white border border-brand-line p-8 sm:p-12 lg:p-16">
                 <div className="max-w-xl">
-                  <div className="font-mono text-xs uppercase tracking-wider text-brand-sun-dark mb-2">
+                  <div className="font-sans text-xs font-semibold text-brand-sun-dark mb-2">
                     No Exact Match Found
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-display font-bold text-brand-navy mb-3">
@@ -388,7 +390,7 @@ export default function ProductsCatalogClient({
                     <button
                       type="button"
                       onClick={clearFilters}
-                      className="bg-brand-navy hover:bg-brand-navy-light text-white font-display text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors"
+                      className="btn-press bg-brand-navy hover:bg-brand-navy-light text-white font-display text-xs font-bold px-6 py-3.5 rounded-lg"
                     >
                       Show All Products
                     </button>
@@ -396,7 +398,7 @@ export default function ProductsCatalogClient({
                       href={whatsappCustomUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-whatsapp hover:bg-whatsapp-dark text-white font-display text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors"
+                      className="btn-press bg-whatsapp hover:bg-whatsapp-dark text-white font-display text-xs font-bold px-6 py-3.5 rounded-lg inline-flex items-center gap-2"
                     >
                       <WhatsAppIcon size={16} />
                       <span>Check Stock on WhatsApp</span>

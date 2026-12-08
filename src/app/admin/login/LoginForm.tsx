@@ -38,7 +38,7 @@ export default function LoginForm() {
       <div>
         <label
           htmlFor="email"
-          className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
         >
           Email Address
         </label>
@@ -50,7 +50,7 @@ export default function LoginForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="block w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white"
+          className="block w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           placeholder="abbasalfa@yahoo.com"
         />
       </div>
@@ -58,7 +58,7 @@ export default function LoginForm() {
       <div>
         <label
           htmlFor="password"
-          className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
         >
           Password
         </label>
@@ -70,7 +70,7 @@ export default function LoginForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="block w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white"
+          className="block w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           placeholder="Enter password"
         />
       </div>
@@ -78,7 +78,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full h-12 flex justify-center items-center gap-2 bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-70"
+        className="btn-press w-full h-12 rounded-xl flex justify-center items-center gap-2 bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm disabled:opacity-70"
       >
         {loading ? (
           <InlineLoader label="Signing in..." tone="light" size="sm" />

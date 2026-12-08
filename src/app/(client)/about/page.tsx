@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   Clock,
   MapPin,
   Phone,
@@ -43,6 +44,29 @@ export const metadata: Metadata = {
   },
 };
 
+const STORE_FAQS = [
+  {
+    q: "Where is Alfa Industrial Products located?",
+    a: "Our primary store is at Central Bank Building, H. No. 4-3-140, Shyam Market, Hill Street, Near City Light Hotel, Ranigunj, Secunderabad, Telangana 500003.",
+  },
+  {
+    q: "What are your store opening hours?",
+    a: "Our Ranigunj counter is open Monday to Saturday from 10:00 AM to 6:00 PM, and closed on Sunday.",
+  },
+  {
+    q: "Do you provide GST billing for wholesale and factory orders?",
+    a: `Yes. Alfa Industrial Products is a GST-registered partnership firm (GSTIN: ${COMPANY_GSTIN}) supplying both wholesale and retail orders with proper GST invoices.`,
+  },
+  {
+    q: "Which pneumatic brands and fitting types do you supply?",
+    a: "We stock pneumatic products from Festo, Janatics, Jelpc, SMB, and Techno, along with Festo-type ADVU and SDA cylinders, MAL cylinders, AC / Shavo-type / Airtech-type F.R.L. combinations, PU connectors, brass fittings, stainless steel (SS) fittings, industrial valves, and hydraulic quick-release couplers.",
+  },
+  {
+    q: "How can I check ready stock or share an unlisted size?",
+    a: "Send the product name, thread size, cylinder bore/stroke, or a photo of your worn item directly on WhatsApp or via our Contact page quote form for a quick counter stock check.",
+  },
+];
+
 export default async function AboutPage() {
   const [settings, categories, products] = await Promise.all([
     getSiteSettings(),
@@ -57,28 +81,60 @@ export default async function AboutPage() {
 
   const aboutJsonLd = {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: `About ${SITE_NAME}`,
-    url: absoluteUrl("/about"),
-    mainEntity: {
-      "@type": "HardwareStore",
-      name: SITE_NAME,
-      taxID: COMPANY_GSTIN,
-      founder: {
-        "@type": "Person",
-        name: COMPANY_PARTNER,
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        name: `About ${SITE_NAME}`,
+        url: absoluteUrl("/about"),
+        mainEntity: {
+          "@type": "HardwareStore",
+          name: SITE_NAME,
+          taxID: COMPANY_GSTIN,
+          founder: {
+            "@type": "Person",
+            name: COMPANY_PARTNER,
+          },
+          openingHours: "Mo-Sa 10:00-18:00",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: settings.address,
+            addressLocality: "Secunderabad",
+            addressRegion: "Telangana",
+            postalCode: "500003",
+            addressCountry: "IN",
+          },
+          sameAs: VERIFIED_PROFILES.map((p) => p.url),
+        },
       },
-      openingHours: "Mo-Sa 10:00-18:00",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: settings.address,
-        addressLocality: "Secunderabad",
-        addressRegion: "Telangana",
-        postalCode: "500003",
-        addressCountry: "IN",
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About Us",
+            item: absoluteUrl("/about"),
+          },
+        ],
       },
-      sameAs: VERIFIED_PROFILES.map((p) => p.url),
-    },
+      {
+        "@type": "FAQPage",
+        mainEntity: STORE_FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -97,79 +153,76 @@ export default async function AboutPage() {
         description="Alfa Industrial Products is a registered wholesale trader, distributor, and supplier located in Ranigunj, Secunderabad, serving workshops, factories, and industrial buyers across Telangana."
         metaRight={
           <div className="rounded-xl border border-brand-line-dark bg-brand-navy-mid px-6 py-5 text-left">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-brand-sun">
+            <div className="text-xs font-medium text-brand-sun">
               GST Registration
             </div>
-            <div className="font-mono text-lg font-bold text-white mt-1">
+            <div className="font-mono tabular text-lg font-bold text-white mt-1">
               {COMPANY_GSTIN}
             </div>
-            <div className="font-mono text-xs text-blue-200/75 mt-1">
+            <div className="text-xs text-blue-200/80 mt-1">
               Ranigunj, Secunderabad 500003
             </div>
           </div>
         }
       />
 
-      {/* Section 1: Verified Business Profile Cards */}
-      <section className="w-full bg-brand-surface bg-honeycomb-light border-b border-brand-line px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-14 sm:py-16 lg:py-20">
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-7 shadow-xs">
-            <div className="font-mono text-xs uppercase tracking-wider text-brand-steel">
+      {/* Section 1: Verified Business Profile Hairline Bar */}
+      <section className="w-full bg-brand-surface bg-honeycomb-light border-b border-brand-line px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-10 sm:py-12">
+        <dl className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand-line bg-white rounded-xl border border-brand-line">
+          <div className="p-6 sm:p-7 min-w-0">
+            <dt className="text-xs font-semibold text-brand-steel">
               Nature of Business
-            </div>
-            <div className="font-display text-2xl font-bold text-brand-navy mt-2">
+            </dt>
+            <dd className="font-display text-xl sm:text-2xl font-bold text-brand-navy mt-1.5">
               Trader &amp; Distributor
-            </div>
-            <p className="text-sm text-brand-muted mt-2">
+            </dd>
+            <dd className="text-sm text-brand-muted mt-1.5">
               {COMPANY_NATURE}
-            </p>
+            </dd>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-7 shadow-xs">
-            <div className="font-mono text-xs uppercase tracking-wider text-brand-steel">
+          <div className="p-6 sm:p-7 min-w-0">
+            <dt className="text-xs font-semibold text-brand-steel">
               Legal Status &amp; Partner
-            </div>
-            <div className="font-display text-2xl font-bold text-brand-navy mt-2">
+            </dt>
+            <dd className="font-display text-xl sm:text-2xl font-bold text-brand-navy mt-1.5">
               {COMPANY_PARTNER}
-            </div>
-            <p className="text-sm text-brand-muted mt-2">
-              {COMPANY_LEGAL_STATUS} (GSTIN: {COMPANY_GSTIN})
-            </p>
+            </dd>
+            <dd className="text-sm text-brand-muted mt-1.5">
+              {COMPANY_LEGAL_STATUS} (<span className="font-mono tabular">{COMPANY_GSTIN}</span>)
+            </dd>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-7 shadow-xs">
-            <div className="font-mono text-xs uppercase tracking-wider text-brand-steel">
+          <div className="p-6 sm:p-7 min-w-0">
+            <dt className="text-xs font-semibold text-brand-steel">
               Online Catalog
-            </div>
-            <div className="font-display text-2xl font-bold text-brand-navy mt-2">
+            </dt>
+            <dd className="font-display text-xl sm:text-2xl font-bold text-brand-navy tabular mt-1.5">
               {categories.length} Categories
-            </div>
-            <p className="text-sm text-brand-muted mt-2">
+            </dd>
+            <dd className="text-sm text-brand-muted mt-1.5 tabular">
               {products.length} listed products plus counter stock in Ranigunj
-            </p>
+            </dd>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-6 sm:p-7 shadow-xs">
-            <div className="font-mono text-xs uppercase tracking-wider text-brand-steel">
+          <div className="p-6 sm:p-7 min-w-0">
+            <dt className="text-xs font-semibold text-brand-steel">
               Working Hours
-            </div>
-            <div className="font-display text-2xl font-bold text-brand-navy mt-2">
+            </dt>
+            <dd className="font-display text-xl sm:text-2xl font-bold text-brand-navy tabular mt-1.5">
               10 AM to 6 PM
-            </div>
-            <p className="text-sm text-brand-muted mt-2">
+            </dd>
+            <dd className="text-sm text-brand-muted mt-1.5">
               Monday to Saturday (Sunday Closed)
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
       </section>
 
       {/* Section 2: Company Overview & Ranigunj Store Details */}
       <section className="w-full bg-white border-b border-brand-line px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="font-mono text-xs uppercase tracking-widest text-brand-steel">
-              01 / Who We Are
-            </div>
+          <div className="lg:col-span-7 space-y-6 min-w-0">
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-brand-navy leading-tight">
               Your Ranigunj Counter for Pneumatic, Valve &amp; Fitting Supplies.
             </h2>
@@ -197,7 +250,7 @@ export default async function AboutPage() {
 
             {/* Verified Public Listings */}
             <div className="pt-4">
-              <div className="font-mono text-xs uppercase tracking-wider text-brand-steel mb-3">
+              <div className="font-display text-xs font-semibold text-brand-steel mb-3">
                 Official Business Profiles
               </div>
               <div className="flex flex-wrap gap-3">
@@ -207,7 +260,7 @@ export default async function AboutPage() {
                     href={profile.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-brand-line bg-brand-surface hover:border-brand-navy px-4 py-2.5 text-xs font-mono font-medium text-brand-navy transition-colors"
+                    className="btn-press inline-flex items-center gap-1.5 rounded-lg border border-brand-line bg-brand-surface hover:border-brand-navy px-4 py-2.5 text-xs font-medium text-brand-navy"
                   >
                     <span>{profile.label}</span>
                     <ArrowUpRight size={13} className="text-brand-sun-dark" />
@@ -217,19 +270,21 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <div className="rounded-2xl overflow-hidden bg-brand-navy bg-honeycomb-navy text-white border border-brand-line-dark shadow-lg">
               <div className="aspect-[16/10] w-full overflow-hidden border-b border-brand-line-dark">
                 <img
                   src="/hero-industrial.jpg"
                   alt="Pneumatic valves, gauges, and industrial fittings"
+                  width={1376}
+                  height={768}
                   className="w-full h-full object-cover object-center"
                 />
               </div>
 
               <div className="p-7 sm:p-8 space-y-5">
                 <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-brand-sun mb-1.5">
+                  <div className="text-xs font-semibold text-brand-sun mb-1.5">
                     Primary Market Store
                   </div>
                   <p className="text-sm sm:text-base text-blue-100 leading-relaxed flex items-start gap-3">
@@ -237,12 +292,12 @@ export default async function AboutPage() {
                       size={18}
                       className="text-brand-sun shrink-0 mt-1"
                     />
-                    <span>{settings.address}</span>
+                    <span className="[overflow-wrap:anywhere]">{settings.address}</span>
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-brand-line-dark">
-                  <div className="font-mono text-xs uppercase tracking-wider text-brand-sun mb-1.5">
+                  <div className="text-xs font-semibold text-brand-sun mb-1.5">
                     Registered Office (Ranigunj)
                   </div>
                   <p className="text-xs sm:text-sm text-blue-100/80 leading-relaxed">
@@ -250,17 +305,17 @@ export default async function AboutPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-brand-line-dark flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-blue-200/85">
+                <div className="pt-4 border-t border-brand-line-dark flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-blue-200/85">
                   <a
                     href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                    className="hover:text-brand-sun inline-flex items-center gap-1.5"
+                    className="font-mono tabular hover:text-brand-sun inline-flex items-center gap-1.5 transition-colors"
                   >
                     <Phone size={13} className="text-brand-sun" />
                     <span>{settings.phone}</span>
                   </a>
                   <a
                     href={`tel:${COMPANY_LANDLINE.replace(/[^0-9+]/g, "")}`}
-                    className="hover:text-brand-sun inline-flex items-center gap-1.5"
+                    className="font-mono tabular hover:text-brand-sun inline-flex items-center gap-1.5 transition-colors"
                   >
                     <Phone size={13} className="text-brand-sun" />
                     <span>{COMPANY_LANDLINE}</span>
@@ -276,22 +331,16 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Section 3: Core Product Lines Stocked (3 Spaced Cards) */}
+      {/* Section 3: Core Product Lines Stocked (Clean 3-Column Hairline Ledger) */}
       <section className="w-full bg-brand-surface bg-honeycomb-light border-b border-brand-line px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
-        <div className="mb-12 lg:mb-14">
-          <div className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-2">
-            02 / Core Product Range
-          </div>
+        <div className="mb-10 lg:mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-brand-navy">
             What We Stock &amp; Supply
           </h2>
         </div>
 
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <div className="rounded-xl bg-white border border-brand-line p-7 sm:p-9 shadow-xs">
-            <div className="font-mono text-xs font-semibold text-brand-sun-dark mb-3">
-              RANGE 01
-            </div>
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-brand-line border-t border-b border-brand-line">
+          <div className="py-8 md:pr-8 min-w-0">
             <h3 className="text-xl font-display font-bold text-brand-navy mb-3">
               Pneumatics &amp; F.R.L. Series
             </h3>
@@ -302,10 +351,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-7 sm:p-9 shadow-xs">
-            <div className="font-mono text-xs font-semibold text-brand-sun-dark mb-3">
-              RANGE 02
-            </div>
+          <div className="py-8 md:px-8 min-w-0">
             <h3 className="text-xl font-display font-bold text-brand-navy mb-3">
               Brass, SS &amp; Pipe Fittings
             </h3>
@@ -316,10 +362,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-xl bg-white border border-brand-line p-7 sm:p-9 shadow-xs">
-            <div className="font-mono text-xs font-semibold text-brand-sun-dark mb-3">
-              RANGE 03
-            </div>
+          <div className="py-8 md:pl-8 min-w-0">
             <h3 className="text-xl font-display font-bold text-brand-navy mb-3">
               Valves, Hydraulics &amp; Hardware
             </h3>
@@ -332,13 +375,42 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Section 4: Brands & Buyers + Direct CTA */}
-      <section className="w-full bg-white px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
+      {/* Section 4: Frequently Asked Questions (Verified Store Facts for Buyers & AI Search) */}
+      <section className="w-full bg-white border-b border-brand-line px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-4 min-w-0">
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-brand-navy mb-3">
+              Common Questions
+            </h2>
+            <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Key store information for walk-in counter buyers and factory
+              purchasing teams across Secunderabad and Hyderabad.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-brand-line border-t border-b border-brand-line min-w-0">
+            {STORE_FAQS.map((faq, idx) => (
+              <details key={idx} className="group py-5">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-base sm:text-lg font-semibold text-brand-navy hover:text-brand-navy-light">
+                  <span>{faq.q}</span>
+                  <ChevronDown
+                    size={18}
+                    className="text-brand-sun-dark shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  />
+                </summary>
+                <p className="mt-3 text-sm sm:text-base text-brand-muted leading-relaxed pr-8">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Brands & Direct CTA */}
+      <section className="w-full bg-brand-surface bg-honeycomb-light px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7">
-            <div className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-2">
-              03 / Brands &amp; Industrial Supply
-            </div>
+          <div className="lg:col-span-7 min-w-0">
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-brand-navy mb-8">
               Key Brands &amp; Product Lines Handled
             </h2>
@@ -353,7 +425,7 @@ export default async function AboutPage() {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl bg-brand-surface border border-brand-line p-5 flex items-start gap-3 text-sm text-brand-navy font-medium"
+                  className="rounded-xl bg-white border border-brand-line p-5 flex items-start gap-3 text-sm text-brand-navy font-medium"
                 >
                   <CheckCircle2
                     size={18}
@@ -365,7 +437,7 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <div className="rounded-2xl bg-brand-navy bg-honeycomb-navy text-white p-8 sm:p-10 border border-brand-line-dark">
               <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3">
                 Looking for ready stock or wholesale pricing?
@@ -377,7 +449,7 @@ export default async function AboutPage() {
               <div className="flex flex-wrap gap-3.5">
                 <Link
                   href="/products"
-                  className="bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display text-xs font-bold uppercase tracking-wider px-6 py-4 rounded-xl inline-flex items-center gap-2 transition-colors"
+                  className="btn-press bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display text-sm font-bold px-6 py-4 rounded-xl inline-flex items-center gap-2"
                 >
                   <span>Browse Products Catalog</span>
                   <ArrowRight size={15} />
@@ -386,7 +458,7 @@ export default async function AboutPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-whatsapp hover:bg-whatsapp-dark text-white font-display text-xs font-bold uppercase tracking-wider px-6 py-4 rounded-xl inline-flex items-center gap-2 transition-colors"
+                  className="btn-press bg-whatsapp hover:bg-whatsapp-dark text-white font-display text-sm font-bold px-6 py-4 rounded-xl inline-flex items-center gap-2"
                 >
                   <WhatsAppIcon size={16} />
                   <span>Chat on WhatsApp</span>

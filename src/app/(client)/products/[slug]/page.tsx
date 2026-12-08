@@ -92,29 +92,23 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
     `Hello Alfa Industrial Products, I need pricing and stock details for ${product.name} (Product Code: ${refCode}).`
   );
 
-  const productJsonLd = {
+  /* GSC-compliant RFQ catalog structured data (avoids unpriced Product Offer errors) */
+  const productPageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "ItemPage",
     name: product.name,
-    sku: refCode,
-    category: product.category.name,
+    url: absoluteUrl(`/products/${product.slug}`),
     description: product.description,
-    image:
-      product.images.length > 0
-        ? product.images
-        : [absoluteUrl("/hero-industrial.jpg")],
-    brand: {
-      "@type": "Brand",
-      name: SITE_NAME,
-    },
-    offers: {
-      "@type": "Offer",
+    mainEntity: {
+      "@type": "Thing",
+      name: product.name,
+      identifier: refCode,
+      description: product.description,
+      image:
+        product.images.length > 0
+          ? product.images
+          : [absoluteUrl("/hero-industrial.jpg")],
       url: absoluteUrl(`/products/${product.slug}`),
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        name: SITE_NAME,
-      },
     },
   };
 
@@ -153,7 +147,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
     <div className="w-full bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productPageJsonLd) }}
       />
       <script
         type="application/ld+json"
@@ -161,48 +155,49 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
       />
 
       {/* Top Full-Width Breadcrumb & Product Code Bar */}
-      <div className="w-full bg-brand-navy bg-honeycomb-navy text-blue-100/85 border-b border-brand-line-dark px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
+      <div className="w-full bg-brand-navy bg-honeycomb-navy text-blue-100/85 border-b border-brand-line-dark px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-sans font-medium">
           <Link href="/" className="hover:text-brand-sun transition-colors">
             Home
           </Link>
-          <span className="text-brand-sun/60">/</span>
+          <span className="text-brand-sun/60" aria-hidden="true">/</span>
           <Link
             href="/products"
             className="hover:text-brand-sun transition-colors"
           >
             All Products
           </Link>
-          <span className="text-brand-sun/60">/</span>
+          <span className="text-brand-sun/60" aria-hidden="true">/</span>
           <Link
             href={`/categories/${product.category.slug}`}
             className="hover:text-brand-sun transition-colors"
           >
             {product.category.name}
           </Link>
-          <span className="text-brand-sun/60">/</span>
-          <span className="text-brand-sun font-medium">{product.name}</span>
+          <span className="text-brand-sun/60" aria-hidden="true">/</span>
+          <span aria-current="page" className="text-brand-sun font-semibold">
+            {product.name}
+          </span>
         </nav>
 
-        <span className="text-blue-200/80 uppercase tracking-wider">
-          Product Code: {refCode}
+        <span className="font-mono tabular text-blue-200/85">
+          Code: {refCode}
         </span>
       </div>
 
       {/* Main Full-Width Spacious 12-Column Product Detail Section */}
       <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-12 sm:py-16 lg:py-20 border-b border-brand-line">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left 6 Columns: Full-Fill Gallery + Quality Card */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* Left 6 Columns: Full-Fill Gallery + Store Info */}
+          <div className="lg:col-span-6 space-y-6 min-w-0">
             <ProductImageGallery
               images={product.images}
               productName={product.name}
             />
 
-            {/* Store & Dispatch Info Underneath Image */}
             <div className="rounded-xl border border-brand-line bg-brand-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="font-mono text-xs uppercase tracking-wider text-brand-steel">
+              <div className="min-w-0">
+                <div className="font-sans text-xs font-semibold text-brand-steel">
                   Ranigunj Store Supply
                 </div>
                 <p className="text-sm text-brand-muted mt-1">
@@ -212,7 +207,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
               </div>
               <Link
                 href={`/categories/${product.category.slug}`}
-                className="font-display text-xs font-bold uppercase tracking-wider text-brand-navy hover:text-brand-sun-dark shrink-0 inline-flex items-center gap-1.5"
+                className="font-display text-xs font-bold text-brand-navy hover:text-brand-sun-dark shrink-0 inline-flex items-center gap-1.5 transition-colors"
               >
                 <span>More in {product.category.name}</span>
                 <ArrowRight size={14} />
@@ -221,20 +216,20 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
           </div>
 
           {/* Right 6 Columns: Product Information, Specs Table & Direct Quote Actions */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-8 min-w-0">
             <div>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-brand-steel mb-3">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-brand-steel mb-3">
                 <Link
                   href={`/categories/${product.category.slug}`}
                   className="text-brand-sun-dark hover:underline font-semibold"
                 >
                   {product.category.name}
                 </Link>
-                <span>|</span>
-                <span>Product Code: {refCode}</span>
+                <span aria-hidden="true">|</span>
+                <span className="font-mono tabular">Product Code: {refCode}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl xl:text-5xl font-display font-bold text-brand-navy leading-[1.12] mb-5">
+              <h1 className="text-3xl sm:text-4xl xl:text-5xl font-display font-bold text-brand-navy leading-[1.12] mb-5 [overflow-wrap:anywhere]">
                 {product.name}
               </h1>
 
@@ -245,8 +240,8 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
               {/* Key Features List (if present) */}
               {product.features.length > 0 && (
                 <div className="mb-8">
-                  <h2 className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-3.5">
-                    Product Specifications &amp; Highlights
+                  <h2 className="font-display text-sm font-semibold text-brand-navy mb-3.5">
+                    Specifications &amp; Highlights
                   </h2>
                   <ul className="rounded-xl border border-brand-line divide-y divide-brand-line bg-brand-surface/60 overflow-hidden">
                     {product.features.map((feat, idx) => (
@@ -267,43 +262,56 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
               {/* Standard Supply Information HTML Table */}
               <div>
-                <h2 className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-3.5">
+                <h2 className="font-display text-sm font-semibold text-brand-navy mb-3.5">
                   Supply &amp; Ordering Details
                 </h2>
                 <div className="rounded-xl border border-brand-line overflow-hidden">
                   <table className="w-full text-sm text-left border-collapse">
                     <tbody className="divide-y divide-brand-line">
                       <tr>
-                        <th className="w-2/5 bg-brand-surface px-5 py-3.5 font-mono text-xs uppercase text-brand-steel font-medium">
+                        <th
+                          scope="row"
+                          className="w-2/5 bg-brand-surface px-5 py-3.5 font-sans text-xs font-semibold text-brand-steel"
+                        >
                           Product Code
                         </th>
-                        <td className="px-5 py-3.5 font-mono text-brand-navy">
+                        <td className="px-5 py-3.5 font-mono tabular text-brand-navy">
                           {refCode}
                         </td>
                       </tr>
                       <tr>
-                        <th className="bg-brand-surface px-5 py-3.5 font-mono text-xs uppercase text-brand-steel font-medium">
+                        <th
+                          scope="row"
+                          className="bg-brand-surface px-5 py-3.5 font-sans text-xs font-semibold text-brand-steel"
+                        >
                           Category
                         </th>
                         <td className="px-5 py-3.5 text-brand-navy font-medium">
                           <Link
                             href={`/categories/${product.category.slug}`}
-                            className="hover:text-brand-sun-dark underline underline-offset-2"
+                            className="hover:text-brand-sun-dark underline"
                           >
                             {product.category.name}
                           </Link>
                         </td>
                       </tr>
                       <tr>
-                        <th className="bg-brand-surface px-5 py-3.5 font-mono text-xs uppercase text-brand-steel font-medium">
+                        <th
+                          scope="row"
+                          className="bg-brand-surface px-5 py-3.5 font-sans text-xs font-semibold text-brand-steel"
+                        >
                           Supply Type
                         </th>
                         <td className="px-5 py-3.5 text-brand-navy">
-                          Wholesale &amp; retail supply (GSTIN: {COMPANY_GSTIN})
+                          Wholesale &amp; retail supply (GSTIN:{" "}
+                          <span className="font-mono tabular">{COMPANY_GSTIN}</span>)
                         </td>
                       </tr>
                       <tr>
-                        <th className="bg-brand-surface px-5 py-3.5 font-mono text-xs uppercase text-brand-steel font-medium">
+                        <th
+                          scope="row"
+                          className="bg-brand-surface px-5 py-3.5 font-sans text-xs font-semibold text-brand-steel"
+                        >
                           Store Timings
                         </th>
                         <td className="px-5 py-3.5 text-brand-navy">
@@ -311,7 +319,10 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
                         </td>
                       </tr>
                       <tr>
-                        <th className="bg-brand-surface px-5 py-3.5 font-mono text-xs uppercase text-brand-steel font-medium">
+                        <th
+                          scope="row"
+                          className="bg-brand-surface px-5 py-3.5 font-sans text-xs font-semibold text-brand-steel"
+                        >
                           Store Location
                         </th>
                         <td className="px-5 py-3.5 text-brand-navy">
@@ -326,7 +337,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
             {/* Direct Purchase / Quote Action Box */}
             <div className="rounded-2xl bg-brand-navy bg-honeycomb-navy text-white p-6 sm:p-8 border border-brand-line-dark">
-              <div className="font-mono text-xs uppercase tracking-wider text-brand-sun mb-2">
+              <div className="font-display text-sm font-semibold text-brand-sun mb-2">
                 Wholesale &amp; Counter Pricing
               </div>
               <p className="text-sm sm:text-base text-blue-100/85 leading-relaxed mb-6">
@@ -339,7 +350,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-sm uppercase tracking-wider py-4 px-6 rounded-xl inline-flex items-center justify-center gap-2.5 transition-colors"
+                  className="btn-press flex-1 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-sm py-4 px-6 rounded-xl inline-flex items-center justify-center gap-2.5"
                 >
                   <WhatsAppIcon size={19} />
                   <span>Ask Price on WhatsApp</span>
@@ -347,26 +358,26 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
                 <Link
                   href={`/contact?product=${encodeURIComponent(product.name)}`}
-                  className="flex-1 border border-brand-line-dark bg-brand-navy-mid hover:bg-brand-navy-light text-white font-display font-semibold text-sm uppercase tracking-wider py-4 px-6 rounded-xl inline-flex items-center justify-center gap-2 transition-colors"
+                  className="btn-press flex-1 border border-brand-line-dark bg-brand-navy-mid hover:bg-brand-navy-light text-white font-display font-semibold text-sm py-4 px-6 rounded-xl inline-flex items-center justify-center gap-2"
                 >
                   <span>Request Written Quote</span>
                   <ArrowRight size={16} />
                 </Link>
               </div>
 
-              <div className="pt-5 border-t border-brand-line-dark flex flex-wrap items-center gap-6 text-xs font-mono text-blue-200/85">
+              <div className="pt-5 border-t border-brand-line-dark flex flex-wrap items-center gap-6 text-xs text-blue-200/85">
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-brand-sun inline-flex items-center gap-1.5"
+                  className="font-mono tabular hover:text-brand-sun inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Phone size={13} className="text-brand-sun" />
                   <span>{settings.phone}</span>
                 </a>
                 <a
                   href={`mailto:${settings.email}?subject=${encodeURIComponent(`Quote Request: ${product.name}`)}`}
-                  className="hover:text-brand-sun inline-flex items-center gap-1.5"
+                  className="hover:text-brand-sun inline-flex items-center gap-1.5 [overflow-wrap:anywhere] transition-colors"
                 >
-                  <Mail size={13} className="text-brand-sun" />
+                  <Mail size={13} className="text-brand-sun shrink-0" />
                   <span>{settings.email}</span>
                 </a>
               </div>
@@ -375,21 +386,18 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         </div>
       </section>
 
-      {/* Related Products Section (Full-Width, Spacious Rhythm) */}
+      {/* Related Products Section */}
       {relatedProducts.length > 0 && (
         <section className="w-full bg-brand-surface bg-honeycomb-light px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24 py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 lg:mb-12">
             <div>
-              <div className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-2">
-                More Products to Compare
-              </div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-brand-navy">
                 Other Stocked Industrial Products
               </h2>
             </div>
             <Link
               href="/products"
-              className="font-display text-xs font-bold uppercase tracking-wider text-brand-navy hover:text-brand-sun-dark inline-flex items-center gap-1.5"
+              className="font-display text-xs font-bold text-brand-navy hover:text-brand-sun-dark inline-flex items-center gap-1.5 transition-colors"
             >
               <span>All Products</span>
               <ArrowRight size={15} />

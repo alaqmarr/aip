@@ -63,7 +63,7 @@ export default function ContactInquiryForm() {
               href={state.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-xs uppercase tracking-wider py-4 px-5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors"
+              className="btn-press flex-1 bg-whatsapp hover:bg-whatsapp-dark text-white font-display font-bold text-sm py-4 px-5 rounded-xl inline-flex items-center justify-center gap-2"
             >
               <WhatsAppIcon size={17} />
               <span>Send Instant WhatsApp</span>
@@ -72,7 +72,7 @@ export default function ContactInquiryForm() {
           {state.mailtoUrl && (
             <a
               href={state.mailtoUrl}
-              className="flex-1 bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider py-4 px-5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors"
+              className="btn-press flex-1 bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm py-4 px-5 rounded-xl inline-flex items-center justify-center gap-2"
             >
               <Mail size={16} />
               <span>Send via Email App</span>
@@ -90,7 +90,10 @@ export default function ContactInquiryForm() {
       </Suspense>
 
       {state.status === "error" && (
-        <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3.5 text-sm text-red-800">
+        <div
+          role="alert"
+          className="rounded-lg border border-red-300 bg-red-50 px-4 py-3.5 text-sm text-red-800"
+        >
           {state.message}
         </div>
       )}
@@ -99,7 +102,7 @@ export default function ContactInquiryForm() {
         <div>
           <label
             htmlFor="inq-name"
-            className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2"
+            className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
           >
             Your Name *
           </label>
@@ -109,14 +112,14 @@ export default function ContactInquiryForm() {
             type="text"
             required
             placeholder="e.g. Rajesh Kumar"
-            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
+            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           />
         </div>
 
         <div>
           <label
             htmlFor="inq-company"
-            className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2"
+            className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
           >
             Workshop / Company Name
           </label>
@@ -125,7 +128,7 @@ export default function ContactInquiryForm() {
             name="company"
             type="text"
             placeholder="e.g. Sri Sai Engineering Works"
-            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
+            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           />
         </div>
       </div>
@@ -134,7 +137,7 @@ export default function ContactInquiryForm() {
         <div>
           <label
             htmlFor="inq-phone"
-            className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2"
+            className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
           >
             Phone / WhatsApp Number *
           </label>
@@ -144,14 +147,14 @@ export default function ContactInquiryForm() {
             type="tel"
             required
             placeholder="+91 98493 23057"
-            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
+            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           />
         </div>
 
         <div>
           <label
             htmlFor="inq-email"
-            className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2"
+            className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
           >
             Email Address
           </label>
@@ -160,7 +163,7 @@ export default function ContactInquiryForm() {
             name="email"
             type="email"
             placeholder="purchase@company.com"
-            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
+            className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           />
         </div>
       </div>
@@ -168,7 +171,7 @@ export default function ContactInquiryForm() {
       <div>
         <label
           htmlFor="inq-product"
-          className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
         >
           Product Name or Category
         </label>
@@ -179,14 +182,14 @@ export default function ContactInquiryForm() {
           value={productNeeded}
           onChange={(e) => setProductNeeded(e.target.value)}
           placeholder="e.g. ADVU Cylinder, F.R.L. Combination, PU Connector, Brass Ball Valve..."
-          className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
+          className="w-full h-12 px-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
         />
       </div>
 
       <div>
         <label
           htmlFor="inq-message"
-          className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-2"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
         >
           Required Sizes, Quantities &amp; Notes *
         </label>
@@ -196,14 +199,14 @@ export default function ContactInquiryForm() {
           rows={5}
           required
           placeholder="Tell us the thread size, quantity needed, pressure rating, or delivery city..."
-          className="w-full p-4 rounded-lg bg-brand-surface border border-brand-line text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white resize-y transition-colors"
+          className="w-full p-4 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy placeholder:text-brand-muted/70 focus:outline-none focus:border-brand-navy focus:bg-white resize-y transition-colors"
         />
       </div>
 
       <SubmitButton
         pendingLabel="Submitting inquiry..."
         loaderTone="light"
-        className="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm uppercase tracking-wider"
+        className="btn-press w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm"
       >
         Submit Quote Request
       </SubmitButton>

@@ -32,28 +32,49 @@ export default async function ProductsPage() {
     getSiteSettings(),
   ]);
 
-  const itemListJsonLd = {
+  const productsJsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Industrial Products Catalog | Alfa Industrial Products",
-    url: absoluteUrl("/products"),
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: allProducts.length,
-      itemListElement: allProducts.slice(0, 30).map((prod, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        url: absoluteUrl(`/products/${prod.slug}`),
-        name: prod.name,
-      })),
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `Industrial Products Catalog | ${SITE_NAME}`,
+        url: absoluteUrl("/products"),
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: allProducts.length,
+          itemListElement: allProducts.slice(0, 30).map((prod, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: absoluteUrl(`/products/${prod.slug}`),
+            name: prod.name,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: absoluteUrl("/"),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "All Products",
+            item: absoluteUrl("/products"),
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="w-full bg-brand-surface bg-honeycomb-light">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productsJsonLd) }}
       />
 
       <ProductsCatalogClient

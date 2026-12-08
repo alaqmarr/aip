@@ -48,7 +48,7 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
         <button
           type="button"
           onClick={handleFillVerified}
-          className="px-4 py-2 rounded-lg border border-brand-line bg-brand-surface hover:border-brand-navy text-xs font-mono font-medium text-brand-navy transition-colors shrink-0"
+          className="btn-press px-4 py-2.5 rounded-lg border border-brand-line bg-brand-surface hover:border-brand-navy text-xs font-medium text-brand-navy shrink-0"
         >
           Fill Verified Ranigunj Store Details
         </button>
@@ -56,14 +56,18 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+          <label
+            htmlFor="set-whatsapp"
+            className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
+          >
             WhatsApp Number
           </label>
           <input
+            id="set-whatsapp"
             name="WHATSAPP_NUMBER"
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
-            className="w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+            className="w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
             placeholder={VERIFIED_DEFAULTS.WHATSAPP_NUMBER}
           />
           <p className="text-xs text-brand-muted mt-1">
@@ -72,14 +76,18 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
         </div>
 
         <div>
-          <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+          <label
+            htmlFor="set-phone"
+            className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
+          >
             Sales Phone Number
           </label>
           <input
+            id="set-phone"
             name="CONTACT_PHONE"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+            className="w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
             placeholder={VERIFIED_DEFAULTS.CONTACT_PHONE}
           />
           <p className="text-xs text-brand-muted mt-1">
@@ -89,29 +97,37 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+        <label
+          htmlFor="set-email"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
+        >
           Sales Email Address
         </label>
         <input
+          id="set-email"
           name="CONTACT_EMAIL"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full h-11 px-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white"
+          className="w-full h-11 px-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white transition-colors"
           placeholder={VERIFIED_DEFAULTS.CONTACT_EMAIL}
         />
       </div>
 
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-brand-navy mb-1.5">
+        <label
+          htmlFor="set-address"
+          className="block font-sans text-sm font-medium text-brand-navy mb-1.5"
+        >
           Store &amp; Counter Address
         </label>
         <textarea
+          id="set-address"
           name="ADDRESS"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
           rows={3}
-          className="w-full p-3.5 bg-brand-surface border border-brand-line text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white resize-y"
+          className="w-full p-3.5 rounded-lg bg-brand-surface border border-brand-line text-base sm:text-sm text-brand-navy focus:outline-none focus:border-brand-navy focus:bg-white resize-y transition-colors"
           placeholder={VERIFIED_DEFAULTS.ADDRESS}
         />
       </div>
@@ -120,7 +136,7 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
         <SubmitButton
           pendingLabel="Saving settings..."
           loaderTone="light"
-          className="bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-xs uppercase tracking-wider px-7 py-3.5"
+          className="btn-press rounded-xl bg-brand-navy hover:bg-brand-navy-light text-white font-display font-bold text-sm px-7 py-3.5"
         >
           Save Contact Settings
         </SubmitButton>

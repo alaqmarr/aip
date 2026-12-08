@@ -28,7 +28,7 @@ export default function HeroSearchForm() {
       <div className="relative flex-1 flex items-center rounded-xl border border-brand-line-dark bg-brand-navy-mid/95 focus-within:border-brand-sun transition-colors">
         <Search
           size={18}
-          className="ml-4 text-blue-200/65 shrink-0 pointer-events-none"
+          className="ml-4 text-blue-200/70 shrink-0 pointer-events-none"
         />
         <input
           type="search"
@@ -36,13 +36,13 @@ export default function HeroSearchForm() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search cylinders, F.R.L. units, PU connectors, brass fittings, valves..."
           aria-label="Search industrial products"
-          className="w-full h-13 px-3.5 bg-transparent text-white placeholder:text-blue-200/55 text-sm focus:outline-none"
+          className="w-full h-13 px-3.5 bg-transparent text-white placeholder:text-blue-200/60 text-base sm:text-sm focus:outline-none"
         />
       </div>
       <button
         type="submit"
         disabled={isPending}
-        className="h-13 px-7 rounded-xl bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display font-bold text-sm uppercase tracking-wider shrink-0 inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-75"
+        className="btn-press h-13 px-7 rounded-xl bg-brand-sun hover:bg-brand-sun-light text-brand-navy font-display font-bold text-sm shrink-0 inline-flex items-center justify-center gap-2 disabled:opacity-75"
       >
         {isPending ? (
           <InlineLoader label="Searching..." tone="navy" size="sm" />

@@ -16,9 +16,6 @@ export default async function SettingsPage() {
   return (
     <div className="w-full">
       <div className="w-full bg-white border-b border-brand-line px-6 sm:px-10 py-8">
-        <div className="font-mono text-xs uppercase tracking-widest text-brand-steel mb-1">
-          Global Configuration
-        </div>
         <h1 className="text-3xl font-display font-bold text-brand-navy">
           Contact &amp; Site Settings
         </h1>
@@ -29,7 +26,7 @@ export default async function SettingsPage() {
       </div>
 
       <div className="w-full p-6 sm:p-10">
-        <div className="w-full bg-white border border-brand-line p-6 sm:p-8">
+        <div className="w-full rounded-xl bg-white border border-brand-line p-6 sm:p-8 shadow-xs">
           <SettingsForm settings={settings} />
         </div>
       </div>
